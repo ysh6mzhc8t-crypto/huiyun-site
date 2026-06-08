@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陕西慧云数据科技有限公司 · 做AI时代的数据工匠</title>
+<style>
+/* ── Reset & Base ── */
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:#333; background:#fff; line-height:1.6;
+}
+a { text-decoration:none; color:inherit; }
+ul { list-style:none; }
+img { max-width:100%; display:block; }
+
+/* ── Design Tokens ── */
+:root {
+  --primary: #165DFF;
+  --primary-light: #7B61FF;
+  --gradient: linear-gradient(135deg, #165DFF, #7B61FF);
+  --text-dark: #333;
+  --text-gray: #666;
+  --text-light: #999;
+  --white: #fff;
+  --bg-light: #f5f7ff;
+  --shadow-sm: 0 2px 12px rgba(22,93,255,0.08);
+  --shadow-md: 0 8px 32px rgba(22,93,255,0.12);
+  --shadow-lg: 0 16px 48px rgba(22,93,255,0.16);
+  --radius: 16px;
+  --container: 1200px;
+}
+
+/* ── Utility ── */
+.container { max-width:var(--container); margin:0 auto; padding:0 40px; }
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:12px; font-weight:600; letter-spacing:3px; text-transform:uppercase;
+  color:var(--primary); margin-bottom:12px;
+}
+.section-tag::before { content:''; width:20px; height:2px; background:var(--gradient); }
+.section-title {
+  font-size:36px; font-weight:800; color:var(--text-dark); margin-bottom:16px;
+}
+.section-sub {
+  font-size:16px; color:var(--text-gray); max-width:560px; line-height:1.8;
+}
+
+/* ── Nav ── */
+.nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 40px; height:72px;
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(22,93,255,0.08);
+  transition:background 0.3s, box-shadow 0.3s;
+}
+.nav.scrolled { background:rgba(255,255,255,0.96); box-shadow:var(--shadow-sm); }
+.nav-logo { display:flex; align-items:center; gap:12px; }
+.nav-logo img { height:40px; width:auto; }
+.nav-logo span { font-size:18px; font-weight:700; color:var(--text-dark); }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a {
+  font-size:14px; font-weight:500; color:var(--text-gray);
+  transition:color 0.2s;
+}
+.nav-links a:hover { color:var(--primary); }
+.nav-cta {
+  padding:10px 24px; border-radius:30px;
+  background:var(--gradient); color:var(--white);
+  font-size:14px; font-weight:600;
+  box-shadow:0 4px 16px rgba(22,93,255,0.3);
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.nav-cta:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(22,93,255,0.4); }
+.nav-hamburger { display:none; font-size:24px; cursor:pointer; color:var(--text-dark); }
+
+/* ── Hero ── */
+.hero {
+  min-height:100vh;
+  background:linear-gradient(135deg, rgba(22,93,255,0.06), rgba(123,97,255,0.08)), url('bg3.jpg') center/cover no-repeat;
+  display:flex; align-items:center;
+  padding:120px 40px 80px;
+  position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; top:-50%; right:-20%; width:60%; height:150%;
+  background:radial-gradient(ellipse, rgba(22,93,255,0.08), transparent 70%);
+  pointer-events:none;
+}
+.hero-inner { max-width:var(--container); margin:0 auto; width:100%; display:flex; align-items:center; gap:60px; }
+.hero-left { flex:1; }
+.hero-badge {
+  display:inline-block; font-size:12px; font-weight:600; letter-spacing:3px; text-transform:uppercase;
+  background:linear-gradient(135deg,rgba(22,93,255,0.1),rgba(123,97,255,0.1));
+  color:var(--primary); border:1px solid rgba(22,93,255,0.2);
+  border-radius:30px; padding:6px 20px; margin-bottom:24px;
+}
+.hero-title { font-size:52px; font-weight:900; color:var(--text-dark); line-height:1.2; margin-bottom:20px; }
+.hero-title em { font-style:normal; background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hero-desc { font-size:18px; color:var(--text-gray); line-height:1.8; margin-bottom:36px; max-width:480px; }
+.hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+.btn-primary {
+  padding:14px 36px; border-radius:40px;
+  background:var(--gradient); color:var(--white);
+  font-size:15px; font-weight:600;
+  box-shadow:0 4px 20px rgba(22,93,255,0.35);
+  transition:transform 0.2s, box-shadow 0.2s; display:inline-block;
+}
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 8px 30px rgba(22,93,255,0.45); }
+.btn-outline {
+  padding:14px 36px; border-radius:40px;
+  border:2px solid var(--primary); color:var(--primary);
+  font-size:15px; font-weight:600;
+  transition:background 0.2s, color 0.2s; display:inline-block;
+}
+.btn-outline:hover { background:var(--primary); color:var(--white); }
+.hero-right { flex:0 0 420px; text-align:center; }
+.hero-right img { width:380px; margin:0 auto; filter:drop-shadow(0 20px 60px rgba(22,93,255,0.2)); }
+
+/* ── Section Base ── */
+.section { padding:100px 40px; }
+.section-alt { background:var(--bg-light); }
+.section-header { text-align:center; margin-bottom:60px; }
+
+/* ── About ── */
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.about-text { display:flex; flex-direction:column; gap:20px; }
+.about-item { display:flex; gap:16px; align-items:flex-start; }
+.about-icon {
+  width:48px; height:48px; border-radius:14px; flex-shrink:0;
+  background:linear-gradient(135deg,rgba(22,93,255,0.1),rgba(123,97,255,0.1));
+  display:flex; align-items:center; justify-content:center; font-size:20px;
+}
+.about-item-title { font-size:16px; font-weight:700; color:var(--text-dark); margin-bottom:4px; }
+.about-item-text { font-size:14px; color:var(--text-gray); line-height:1.7; }
+.about-image {
+  border-radius:20px; overflow:hidden;
+  background:linear-gradient(135deg,rgba(22,93,255,0.1),rgba(123,97,255,0.1));
+  height:400px; display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(22,93,255,0.1);
+}
+.about-image span { font-size:14px; color:var(--text-light); letter-spacing:2px; }
+
+/* ── Values ── */
+.values-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.value-card {
+  background:var(--white); border-radius:var(--radius); padding:40px 28px;
+  box-shadow:var(--shadow-sm); text-align:center;
+  border:1px solid rgba(22,93,255,0.06);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.value-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); }
+.value-icon {
+  width:64px; height:64px; border-radius:18px; margin:0 auto 20px;
+  background:var(--gradient); display:flex; align-items:center; justify-content:center; font-size:28px;
+}
+.value-title { font-size:18px; font-weight:700; color:var(--text-dark); margin-bottom:10px; }
+.value-desc { font-size:13px; color:var(--text-gray); line-height:1.8; }
+
+/* ── Business ── */
+.biz-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.biz-card {
+  background:var(--white); border-radius:var(--radius); padding:44px 32px;
+  box-shadow:var(--shadow-sm); border:1px solid rgba(22,93,255,0.06);
+  transition:transform 0.3s, box-shadow 0.3s; text-align:center;
+}
+.biz-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); }
+.biz-icon {
+  width:72px; height:72px; border-radius:20px; margin:0 auto 24px;
+  background:linear-gradient(135deg,rgba(22,93,255,0.08),rgba(123,97,255,0.08));
+  display:flex; align-items:center; justify-content:center; font-size:32px;
+}
+.biz-title { font-size:20px; font-weight:700; color:var(--text-dark); margin-bottom:12px; }
+.biz-desc { font-size:14px; color:var(--text-gray); line-height:1.8; }
+.biz-tags { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px; }
+.biz-tag {
+  font-size:11px; font-weight:600; letter-spacing:1px;
+  background:linear-gradient(135deg,rgba(22,93,255,0.08),rgba(123,97,255,0.08));
+  color:var(--primary); border-radius:20px; padding:4px 14px;
+}
+
+/* ── Strategy / Timeline ── */
+.strategy-inner { max-width:800px; margin:0 auto; position:relative; }
+.strategy-line {
+  position:absolute; left:50%; top:0; bottom:0; width:2px;
+  background:linear-gradient(180deg,var(--primary),var(--primary-light));
+  transform:translateX(-50%);
+}
+.timeline { display:flex; flex-direction:column; gap:48px; position:relative; }
+.timeline-item { display:flex; gap:40px; align-items:center; }
+.timeline-item:nth-child(even) { flex-direction:row-reverse; }
+.timeline-content {
+  flex:1; background:var(--white); border-radius:var(--radius); padding:32px;
+  box-shadow:var(--shadow-sm); border:1px solid rgba(22,93,255,0.06);
+}
+.timeline-badge {
+  display:inline-block; font-size:11px; font-weight:700; letter-spacing:2px;
+  color:var(--white); background:var(--gradient); border-radius:20px; padding:4px 14px; margin-bottom:12px;
+}
+.timeline-title { font-size:18px; font-weight:700; color:var(--text-dark); margin-bottom:12px; }
+.timeline-list { list-style:none; }
+.timeline-list li {
+  font-size:14px; color:var(--text-gray); line-height:2;
+  padding-left:20px; position:relative;
+}
+.timeline-list li::before { content:'▸'; position:absolute; left:0; color:var(--primary); }
+.timeline-dot {
+  width:20px; height:20px; border-radius:50%; flex-shrink:0;
+  background:var(--gradient); border:4px solid var(--white);
+  box-shadow:0 0 0 3px var(--primary); z-index:1; position:relative;
+}
+.timeline-spacer { flex:1; }
+
+/* ── Hiring ── */
+.hiring-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:48px; }
+.hiring-card {
+  background:var(--white); border-radius:var(--radius); padding:36px 28px;
+  box-shadow:var(--shadow-sm); border:1px solid rgba(22,93,255,0.06);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.hiring-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-md); }
+.hiring-icon { font-size:40px; margin-bottom:16px; }
+.hiring-title { font-size:17px; font-weight:700; color:var(--text-dark); margin-bottom:8px; }
+.hiring-desc { font-size:13px; color:var(--text-gray); line-height:1.8; }
+.hiring-tag {
+  display:inline-block; margin-top:14px; font-size:11px; font-weight:600;
+  letter-spacing:2px; color:var(--primary); background:linear-gradient(135deg,rgba(22,93,255,0.08),rgba(123,97,255,0.08));
+  border-radius:20px; padding:4px 14px;
+}
+.jobs { background:var(--white); border-radius:var(--radius); padding:40px; box-shadow:var(--shadow-sm); margin-bottom:40px; }
+.jobs-title { font-size:20px; font-weight:700; color:var(--text-dark); margin-bottom:24px; }
+.job-list { display:flex; flex-direction:column; gap:16px; }
+.job-item {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 24px; border-radius:12px;
+  border:1px solid rgba(22,93,255,0.08);
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.job-item:hover { border-color:var(--primary); box-shadow:var(--shadow-sm); }
+.job-name { font-size:15px; font-weight:600; color:var(--text-dark); }
+.job-meta { display:flex; gap:16px; font-size:13px; color:var(--text-gray); }
+.job-apply {
+  font-size:13px; font-weight:600; color:var(--primary);
+  padding:8px 20px; border-radius:24px;
+  border:1.5px solid var(--primary);
+  transition:background 0.2s, color 0.2s;
+}
+.job-apply:hover { background:var(--primary); color:var(--white); }
+.hiring-cta { text-align:center; }
+
+/* ── Contact ── */
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+.contact-info { display:flex; flex-direction:column; gap:24px; }
+.contact-item { display:flex; gap:16px; align-items:flex-start; }
+.contact-icon {
+  width:48px; height:48px; border-radius:14px; flex-shrink:0;
+  background:linear-gradient(135deg,rgba(22,93,255,0.1),rgba(123,97,255,0.1));
+  display:flex; align-items:center; justify-content:center; font-size:20px;
+}
+.contact-label { font-size:12px; color:var(--text-light); margin-bottom:4px; }
+.contact-value { font-size:15px; font-weight:600; color:var(--text-dark); }
+.contact-map {
+  border-radius:var(--radius); overflow:hidden;
+  background:linear-gradient(135deg,rgba(22,93,255,0.06),rgba(123,97,255,0.08));
+  height:360px; display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(22,93,255,0.08);
+}
+.contact-map span { font-size:13px; color:var(--text-light); letter-spacing:2px; }
+.contact-form {
+  background:var(--white); border-radius:var(--radius); padding:40px;
+  box-shadow:var(--shadow-sm); border:1px solid rgba(22,93,255,0.06);
+}
+.form-title { font-size:20px; font-weight:700; color:var(--text-dark); margin-bottom:24px; }
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; font-size:13px; font-weight:600; color:var(--text-dark); margin-bottom:6px; }
+.form-group input,
+.form-group textarea {
+  width:100%; padding:12px 16px; border-radius:12px;
+  border:1.5px solid rgba(22,93,255,0.15);
+  font-size:14px; font-family:inherit; color:var(--text-dark);
+  background:#fafbff;
+  transition:border-color 0.2s, box-shadow 0.2s;
+  outline:none;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(22,93,255,0.1);
+}
+.form-group textarea { resize:vertical; min-height:100px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.btn-submit {
+  width:100%; padding:14px; border-radius:30px;
+  background:var(--gradient); color:var(--white);
+  font-size:15px; font-weight:600; border:none; cursor:pointer;
+  box-shadow:0 4px 20px rgba(22,93,255,0.3);
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.btn-submit:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(22,93,255,0.4); }
+
+/* ── Footer ── */
+.footer { background:#0a1628; color:rgba(255,255,255,0.6); padding:60px 40px 30px; }
+.footer-inner { max-width:var(--container); margin:0 auto; }
+.footer-top { display:flex; justify-content:space-between; align-items:start; margin-bottom:48px; }
+.footer-brand img { height:44px; margin-bottom:12px; }
+.footer-brand p { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.7; max-width:280px; }
+.footer-links { display:flex; gap:80px; }
+.footer-col-title { font-size:14px; font-weight:700; color:var(--white); margin-bottom:16px; letter-spacing:1px; }
+.footer-col a { display:block; font-size:13px; color:rgba(255,255,255,0.5); line-height:2.2; transition:color 0.2s; }
+.footer-col a:hover { color:var(--primary-light); }
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,0.08); padding-top:24px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:12px; color:rgba(255,255,255,0.3);
+}
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.animate-in { animation:fadeInUp 0.6s ease forwards; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .values-grid { grid-template-columns:repeat(2,1fr); }
+  .hero-inner { flex-direction:column; text-align:center; }
+  .hero-right { flex:none; }
+  .hero-right img { width:280px; }
+  .hero-btns { justify-content:center; }
+  .hero-desc { margin-left:auto; margin-right:auto; }
+  .about-grid { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; }
+  .strategy-line { display:none; }
+  .timeline-item, .timeline-item:nth-child(even) { flex-direction:column; }
+  .timeline-spacer { display:none; }
+  .timeline-dot { display:none; }
+  .footer-top { flex-direction:column; gap:32px; }
+  .footer-links { flex-wrap:wrap; gap:40px; }
+}
+@media (max-width: 768px) {
+  .nav-links { display:none; }
+  .nav-hamburger { display:block; }
+  .nav { padding:0 24px; }
+  .hero { padding:100px 24px 60px; }
+  .hero-title { font-size:34px; }
+  .section { padding:72px 24px; }
+  .section-title { font-size:28px; }
+  .values-grid { grid-template-columns:1fr; }
+  .biz-grid { grid-template-columns:1fr; }
+  .hiring-cards { grid-template-columns:1fr; }
+  .form-row { grid-template-columns:1fr; }
+  .job-item { flex-direction:column; align-items:flex-start; gap:12px; }
+  .footer-links { flex-direction:column; }
+  .footer-bottom { flex-direction:column; gap:8px; text-align:center; }
+  .container { padding:0 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="慧云数据">
+    <span>陕西慧云数据科技</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#hero">首页</a>
+    <a href="#about">关于我们</a>
+    <a href="#values">核心优势</a>
+    <a href="#business">主营业务</a>
+    <a href="#strategy">发展战略</a>
+    <a href="#hiring">加入我们</a>
+    <a href="#contact">联系我们</a>
+  </div>
+  <a href="#contact" class="nav-cta">获取报价</a>
+  <div class="nav-hamburger" id="hamburger">☰</div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">数据标注 · AI数据服务</div>
+      <h1 class="hero-title">做AI时代的<br><em>数据工匠</em></h1>
+      <p class="hero-desc">陕西慧云数据科技有限公司成立于2026年，专注于为人工智能算法提供高质量的训练数据。以"精准、可信、高效"为核心价值，致力于成为AI产业链中值得信赖的数据基石。</p>
+      <div class="hero-btns">
+        <a href="#about" class="btn-primary">了解更多</a>
+        <a href="#contact" class="btn-outline">联系我们</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="logo.png" alt="陕西慧云数据科技">
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-tag">01 · 关于我们</p>
+        <h2 class="section-title">公司简介</h2>
+        <p class="section-sub">陕西慧云数据科技有限公司成立于2026年，是一家专注于数据标注与数据服务的小微科技企业，总部位于陕西省。公司依托本地人才优势，打造专业化、规范化的数据标注团队，为机器学习、计算机视觉、自然语言处理等领域提供高质量的训练数据。</p>
+        <div class="about-item">
+          <div class="about-icon">📅</div>
+          <div>
+            <div class="about-item-title">成立时间</div>
+            <div class="about-item-text">2026年正式注册成立，总部位于陕西省</div>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon">🎯</div>
+          <div>
+            <div class="about-item-title">企业定位</div>
+            <div class="about-item-text">AI产业链专业数据标注服务商，专注高质量训练数据生产</div>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon">💡</div>
+          <div>
+            <div class="about-item-title">企业使命</div>
+            <div class="about-item-text">让数据赋予AI智慧，用专业标注助力人工智能产业升级</div>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon">🚀</div>
+          <div>
+            <div class="about-item-title">企业愿景</div>
+            <div class="about-item-text">以工匠精神锻造团队，与员工共享发展成果，成为AI企业信赖的数据伙伴</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-image">
+        <span>办公环境 · Office</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VALUES ── -->
+<section class="section section-alt" id="values">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">02 · 核心优势</p>
+      <h2 class="section-title">核心价值观</h2>
+      <p class="section-sub">公司以"精准、可信、高效"为核心价值观，倡导员工与企业共同发展，致力于成为AI产业链中值得信赖的数据基石。</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🎯</div>
+        <div class="value-title">精准为本</div>
+        <div class="value-desc">每一帧标注皆经得起检验，数据质量是生命线，多轮质检机制确保95%+准确率</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🛡️</div>
+        <div class="value-title">可信立身</div>
+        <div class="value-desc">对客户坦诚，对员工负责，言出必行，建立长期可信赖的合作关系</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">⚡</div>
+        <div class="value-title">高效致远</div>
+        <div class="value-desc">优化流程，精益求精，用结果说话，24小时快速响应客户需求</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">共创共享</div>
+        <div class="value-desc">企业与员工同成长，成果惠及每一位认真做事的人，共创共享发展成果</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BUSINESS ── -->
+<section class="section" id="business">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">03 · 主营业务</p>
+      <h2 class="section-title">我们的服务</h2>
+      <p class="section-sub">公司提供专业的AI数据标注与数据服务，覆盖图像、文本、语音等多种数据类型，助力人工智能算法快速学习成长。</p>
+    </div>
+    <div class="biz-grid">
+      <div class="biz-card">
+        <div class="biz-icon">🖼️</div>
+        <div class="biz-title">图像标注</div>
+        <div class="biz-desc">为计算视觉算法提供高质量的图像标注数据，支持2D框选、语义分割、关键点标注、图像分类等多种任务类型。</div>
+        <div class="biz-tags">
+          <span class="biz-tag">2D框选</span>
+          <span class="biz-tag">语义分割</span>
+          <span class="biz-tag">关键点标注</span>
+          <span class="biz-tag">图像分类</span>
+        </div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-icon">📝</div>
+        <div class="biz-title">文本标注</div>
+        <div class="biz-desc">为自然语言处理算法提供精准的文本标注数据，支持文本分类、实体识别、情感分析、意图标注等多种任务类型。</div>
+        <div class="biz-tags">
+          <span class="biz-tag">文本分类</span>
+          <span class="biz-tag">实体识别</span>
+          <span class="biz-tag">情感分析</span>
+          <span class="biz-tag">意图标注</span>
+        </div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-icon">🔗</div>
+        <div class="biz-title">全链路数据服务</div>
+        <div class="biz-desc">从原始数据采集、清洗、标注到多轮质检，提供完整的数据生产链条，确保数据质量稳定可靠。</div>
+        <div class="biz-tags">
+          <span class="biz-tag">数据采集</span>
+          <span class="biz-tag">数据清洗</span>
+          <span class="biz-tag">多轮质检</span>
+          <span class="biz-tag">交付验收</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STRATEGY ── -->
+<section class="section section-alt" id="strategy">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">04 · 发展战略</p>
+      <h2 class="section-title">发展规划</h2>
+      <p class="section-sub">我们制定了清晰的发展路径，从基础建设到规模化运营，逐步构建专业的数据标注服务能力。</p>
+    </div>
+    <div class="strategy-inner">
+      <div class="strategy-line"></div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <span class="timeline-badge">📌 短期目标 · 1年内</span>
+            <div class="timeline-title">基础建设期</div>
+            <ul class="timeline-list">
+              <li>完成团队组建与基础培训体系</li>
+              <li>建立标准化标注流程与质量管控机制</li>
+              <li>接入2-3家稳定客户，实现稳定营收</li>
+              <li>标注准确率稳定在95%以上</li>
+              <li>建立客户信任与口碑</li>
+            </ul>
+          </div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-spacer"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <span class="timeline-badge">🚀 中期目标 · 2-3年</span>
+            <div class="timeline-title">规模发展期</div>
+            <ul class="timeline-list">
+              <li>形成专业口碑，争取规模化订单</li>
+              <li>拓展标注类型全覆盖能力</li>
+              <li>完善员工晋升通道，培养核心骨干</li>
+              <li>探索细分领域深度服务</li>
+              <li>实现团队规模稳健扩张</li>
+            </ul>
+          </div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-spacer"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HIRING ── -->
+<section class="section" id="hiring">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">05 · 加入我们</p>
+      <h2 class="section-title">招聘与用人理念</h2>
+      <p class="section-sub">我们相信一家值得尊敬的数据公司，不仅看数据质量，更看是否认真对待每一个为之付出的人。</p>
+    </div>
+    <div class="hiring-cards">
+      <div class="hiring-card">
+        <div class="hiring-icon">🤝</div>
+        <div class="hiring-title">不画大饼</div>
+        <div class="hiring-desc">承诺的待遇说到做到，不开空头支票，用实际报酬换取员工信任。</div>
+        <span class="hiring-tag">诚信为本</span>
+      </div>
+      <div class="hiring-card">
+        <div class="hiring-icon">📈</div>
+        <div class="hiring-title">成长可见</div>
+        <div class="hiring-desc">设置清晰的晋升路径：标注员 → 高级标注员 → 质检员，每一步都有明确标准。</div>
+        <span class="hiring-tag">晋升通道</span>
+      </div>
+      <div class="hiring-card">
+        <div class="hiring-icon">🏠</div>
+        <div class="hiring-title">稳定优先</div>
+        <div class="hiring-desc">以规范化管理和合理薪酬降低流失率，让认真做事的人有安全感和归属感。</div>
+        <span class="hiring-tag">长期发展</span>
+      </div>
+    </div>
+    <div class="jobs">
+      <div class="jobs-title">热招岗位</div>
+      <div class="job-list">
+        <div class="job-item">
+          <div>
+            <div class="job-name">数据标注员</div>
+            <div class="job-meta"><span>📍 陕西省</span><span>👥 8人</span><span>💰 面议</span></div>
+          </div>
+          <a href="#contact" class="job-apply">申请职位</a>
+        </div>
+        <div class="job-item">
+          <div>
+            <div class="job-name">高级数据标注员</div>
+            <div class="job-meta"><span>📍 陕西省</span><span>👥 2人</span><span>💰 面议</span></div>
+          </div>
+          <a href="#contact" class="job-apply">申请职位</a>
+        </div>
+        <div class="job-item">
+          <div>
+            <div class="job-name">质检员</div>
+            <div class="job-meta"><span>📍 陕西省</span><span>👥 1人</span><span>💰 面议</span></div>
+          </div>
+          <a href="#contact" class="job-apply">申请职位</a>
+        </div>
+      </div>
+    </div>
+    <div class="hiring-cta">
+      <a href="#contact" class="btn-primary">发送简历 · 加入我们</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">06 · 联系我们</p>
+      <h2 class="section-title">联系我们</h2>
+      <p class="section-sub">无论您是希望合作的企业，还是有意加入我们的伙伴，欢迎随时联系。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">公司地址</div>
+            <div class="contact-value">陕西省（具体地址待补充）</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-label">电子邮箱</div>
+            <div class="contact-value">contact@huiyun-data.com（待补充）</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">联系电话</div>
+            <div class="contact-value">（电话待补充）</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-label">在线沟通</div>
+            <div class="contact-value">扫描下方二维码或填写表单，我们会尽快回复您</div>
+          </div>
+        </div>
+        <div class="contact-map">
+          <span>地图区域 · 后续接入</span>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-title">在线咨询表单</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>您的姓名 *</label>
+            <input type="text" placeholder="请输入姓名">
+          </div>
+          <div class="form-group">
+            <label>联系电话 *</label>
+            <input type="tel" placeholder="请输入电话">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>电子邮箱</label>
+          <input type="email" placeholder="请输入邮箱">
+        </div>
+        <div class="form-group">
+          <label>合作类型</label>
+          <input type="text" placeholder="如：数据标注需求 / 加入我们 / 其他">
+        </div>
+        <div class="form-group">
+          <label>留言内容 *</label>
+          <textarea placeholder="请详细描述您的需求，我们会尽快与您联系..."></textarea>
+        </div>
+        <button class="btn-submit" type="button">提交咨询</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.png" alt="慧云数据">
+        <p>陕西慧云数据科技有限公司<br>做AI时代的数据工匠</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="footer-col-title">快速导航</div>
+          <a href="#hero">首页</a>
+          <a href="#about">关于我们</a>
+          <a href="#values">核心优势</a>
+          <a href="#business">主营业务</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">业务服务</div>
+          <a href="#business">图像标注</a>
+          <a href="#business">文本标注</a>
+          <a href="#business">全链路数据服务</a>
+          <a href="#business">数据清洗与质检</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">联系我们</div>
+          <a href="#contact">在线咨询</a>
+          <a href="#hiring">加入我们</a>
+          <a href="#contact">获取报价</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 陕西慧云数据科技有限公司 版权所有</span>
+      <span>精准 · 可信 · 高效 · 共创共享</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── JS ── -->
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const tgt = document.querySelector(a.getAttribute('href'));
+    if (tgt) { e.preventDefault(); tgt.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+});
+
+// Form submit feedback
+document.querySelector('.btn-submit').addEventListener('click', function() {
+  this.textContent = '已提交 ✓';
+  this.style.opacity = '0.7';
+  setTimeout(() => { this.textContent = '提交咨询'; this.style.opacity = '1'; }, 2500);
+});
+
+// Hamburger toggle
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => {
+  navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+  navLinks.style.flexDirection = 'column';
+  navLinks.style.position = 'absolute';
+  navLinks.style.top = '72px';
+  navLinks.style.left = '0';
+  navLinks.style.right = '0';
+  navLinks.style.background = 'rgba(255,255,255,0.98)';
+  navLinks.style.padding = '24px';
+  navLinks.style.gap = '20px';
+  navLinks.style.boxShadow = '0 8px 24px rgba(0,0,0,0.1)';
+});
+</script>
+</body>
+</html>
